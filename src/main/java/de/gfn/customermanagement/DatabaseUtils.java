@@ -8,10 +8,10 @@ public class DatabaseUtils {
 
     // TODO: Zugangsdaten aus einer Datei einlesen
     private static final String DB_HOST = "localhost";
-    private static final String DB_PORT = "3306";
+    private static final String DB_PORT = "8889"; // Standard 3306
     private static final String DB_NAME = "customermanagement";
     private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = "";
+    private static final String DB_PASSWORD = "root"; // XAMP Standard ""
 
     private DatabaseUtils() {
     }

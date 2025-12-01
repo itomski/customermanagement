@@ -8,9 +8,10 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/24.0.1" fx:controller="de.gfn.customermanagement.MainController">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.gfn.customermanagement.MainController">
   <tabs>
     <Tab text="%tab1">
       <content>
@@ -22,25 +23,46 @@
                   <TextField fx:id="lastname" layoutX="25.0" layoutY="103.0" prefHeight="25.0" prefWidth="200.0" />
                   <Label layoutX="28.0" layoutY="135.0" text="%lbl.birthdate" />
                   <DatePicker fx:id="birthDate" layoutX="25.0" layoutY="156.0" prefHeight="25.0" prefWidth="201.0" />
-                  <Button layoutX="152.0" layoutY="197.0" mnemonicParsing="false" text="%btn.save" AnchorPane.leftAnchor="152.0" />
-               </children>
-        </AnchorPane>
+                  <Button layoutX="152.0" layoutY="197.0" mnemonicParsing="false" onAction="#save" text="%btn.save" AnchorPane.leftAnchor="152.0" />
+                  <Label fx:id="id" layoutX="220.0" layoutY="24.0" textAlignment="RIGHT" />
+                  <Button layoutX="25.0" layoutY="197.0" mnemonicParsing="false" onAction="#clearSelection" prefHeight="25.0" prefWidth="78.0" text="%btn.clear" />
+                  <Button layoutX="25.0" layoutY="240.0" mnemonicParsing="false" onAction="#delete" prefHeight="25.0" prefWidth="79.0" text="%btn.delete" />
+               </children></AnchorPane>
       </content>
     </Tab>
     <Tab text="%tab2">
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <TableView fx:id="customers" layoutX="34.0" layoutY="34.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="25.0">
+                  <TableView fx:id="customers" layoutX="34.0" layoutY="34.0" onKeyPressed="#selectCustomer" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="25.0">
                     <columns>
-                        <TableColumn prefWidth="56.0" text="%cell.id" />
-                        <TableColumn minWidth="0.0" prefWidth="157.0" text="%cell.firstname" />
-                        <TableColumn prefWidth="146.0" text="%cell.lastname" />
-                        <TableColumn prefWidth="190.0" text="%cell.birthdate" />
+                      <TableColumn prefWidth="56.0" text="%cell.id">
+                          <cellValueFactory>
+                              <PropertyValueFactory property="id" />
+                          </cellValueFactory>
+                      </TableColumn>
+
+                      <TableColumn minWidth="0.0" prefWidth="157.0" text="%cell.firstname">
+                        <cellValueFactory>
+                            <PropertyValueFactory property="firstname" />
+                        </cellValueFactory>
+                      </TableColumn>
+
+                      <TableColumn prefWidth="146.0" text="%cell.lastname">
+                          <cellValueFactory>
+                              <PropertyValueFactory property="lastname" />
+                          </cellValueFactory>
+                      </TableColumn>
+
+                      <TableColumn prefWidth="190.0" text="%cell.birthdate">
+                          <cellValueFactory>
+                              <PropertyValueFactory property="formatedBirthDate" />
+                          </cellValueFactory>
+                      </TableColumn>
+
                     </columns>
                   </TableView>
-               </children>
-        </AnchorPane>
+               </children></AnchorPane>
       </content>
     </Tab>
   </tabs>
